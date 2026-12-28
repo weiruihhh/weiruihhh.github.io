@@ -1,9 +1,10 @@
-# About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
+# 关于
 
-::github{repo="saicaca/fuwari"}
+个人主页，包含往期笔记，欢迎沟通交流。
 
-> ### Sources of images used in this site
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)
+这里记录学习过程中的笔记与随笔，内容会持续补充。
+
+- GitHub：[weiruihhh](https://github.com/weiruihhh)
+- 邮箱：[muwanqing067@gmail.com](mailto:muwanqing067@gmail.com)
+
+本站基于 [Fuwari](https://github.com/saicaca/fuwari) 主题构建。

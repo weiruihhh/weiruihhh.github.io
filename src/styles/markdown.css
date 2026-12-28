@@ -119,3 +119,28 @@
     }
     
 }
+
+@media (max-width: 768px) {
+    .custom-md table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+.custom-md .md-purple {
+    @apply text-purple-600 dark:text-purple-400;
+}
+
+.custom-md .md-green {
+    @apply text-emerald-600 dark:text-emerald-400;
+}
+
+.custom-md .md-pink {
+    @apply text-pink-600 dark:text-pink-400;
+}
+
+.custom-md .md-red {
+    @apply text-red-600 dark:text-red-400;
+}

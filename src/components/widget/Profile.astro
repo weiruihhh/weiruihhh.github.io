@@ -22,18 +22,90 @@ const config = profileConfig;
         <div class="font-bold text-xl text-center mb-1 dark:text-neutral-50 transition">{config.name}</div>
         <div class="h-1 w-5 bg-[var(--primary)] mx-auto rounded-full mb-2 transition"></div>
         <div class="text-center text-neutral-400 mb-2.5 transition">{config.bio}</div>
-        <div class="flex flex-wrap gap-2 justify-center mb-1">
+        <div class="relative flex flex-wrap gap-2 justify-center mb-1">
             {config.links.length > 1 && config.links.map(item =>
-                    <a rel="me" aria-label={item.name} href={item.url} target="_blank" class="btn-regular rounded-lg h-10 w-10 active:scale-90">
-                        <Icon name={item.icon} class="text-[1.5rem]"></Icon>
-                    </a>
+                    item.url.startsWith("mailto:")
+                            ? <button type="button" aria-label={item.name} aria-expanded="false"
+                                      data-email={item.url.replace("mailto:", "")}
+                                      class="email-trigger btn-regular rounded-lg h-10 w-10 active:scale-90">
+                                <Icon name={item.icon} class="text-[1.5rem]"></Icon>
+                            </button>
+                            : <a rel="me" aria-label={item.name} href={item.url} target="_blank" class="btn-regular rounded-lg h-10 w-10 active:scale-90">
+                                <Icon name={item.icon} class="text-[1.5rem]"></Icon>
+                            </a>
             )}
             {config.links.length == 1 && <a rel="me" aria-label={config.links[0].name} href={config.links[0].url} target="_blank"
                                             class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
                 <Icon name={config.links[0].icon} class="text-[1.5rem]"></Icon>
                 {config.links[0].name}
             </a>}
+            {config.links.filter(item => item.url.startsWith("mailto:")).map(item =>
+                    <div class="email-popover hidden absolute bottom-full right-0 mb-2 z-[60] max-w-full
+                     whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs shadow-lg
+                     bg-[var(--float-panel-bg)] text-[var(--btn-content)] dark:text-white/75"
+                         data-email={item.url.replace("mailto:", "")}>
+                        <span class="select-all">{item.url.replace("mailto:", "")}</span>
+                        <button type="button" class="email-copy ml-2 text-[var(--primary)]"
+                                data-email={item.url.replace("mailto:", "")}>
+                            <span class="email-copy-label">复制</span>
+                        </button>
+                    </div>
+            )}
         </div>
     </div>
 </div>
+
+<script>
+    const closeAll = () => {
+        document.querySelectorAll(".email-popover").forEach((popover) => popover.classList.add("hidden"));
+        document.querySelectorAll(".email-trigger").forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+    };
+
+    const setupEmailPopover = () => {
+        if (window.__emailPopoverBound) return;
+        window.__emailPopoverBound = true;
+
+        document.addEventListener("click", (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+
+            const trigger = target.closest(".email-trigger");
+            if (trigger) {
+                const address = trigger.getAttribute("data-email") ?? "";
+                const popover = Array.from(document.querySelectorAll(".email-popover"))
+                        .find((item) => item.getAttribute("data-email") === address);
+                const isOpen = popover && !popover.classList.contains("hidden");
+                closeAll();
+                if (!isOpen && popover) {
+                    popover.classList.remove("hidden");
+                    trigger.setAttribute("aria-expanded", "true");
+                }
+                return;
+            }
+
+            const copy = target.closest(".email-copy");
+            if (copy) {
+                const address = copy.getAttribute("data-email") ?? "";
+                navigator.clipboard?.writeText(address);
+                const label = copy.querySelector(".email-copy-label");
+                if (label) {
+                    label.textContent = "已复制";
+                    setTimeout(() => {
+                        label.textContent = "复制";
+                    }, 1500);
+                }
+                return;
+            }
+
+            closeAll();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closeAll();
+        });
+    };
+
+    setupEmailPopover();
+    document.addEventListener("astro:page-load", setupEmailPopover);
+</script>
 
